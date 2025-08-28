@@ -1,0 +1,46 @@
+document.addEventListener('DOMContentLoaded', function() {
+    const foto = document.getElementById('foto-principal');
+    const sobreBox = document.getElementById('sobre-box');
+    const formacaoBox = document.getElementById('formacao-box');
+    const contatoForm = document.getElementById('contato-form');
+
+    function esconderTudo() {
+        if (foto) foto.style.display = 'none';
+        if (sobreBox) sobreBox.style.display = 'none';
+        if (formacaoBox) formacaoBox.style.display = 'none';
+        if (contatoForm) contatoForm.style.display = 'none';
+    }
+
+    function mostrarFoto() {
+        if (foto) foto.style.display = 'block';
+        if (sobreBox) sobreBox.style.display = 'none';
+        if (formacaoBox) formacaoBox.style.display = 'none';
+        if (contatoForm) contatoForm.style.display = 'none';
+    }
+
+    document.querySelector('a[href="#sobre-mim"]').addEventListener('click', function(e) {
+        e.preventDefault();
+        esconderTudo();
+        if (sobreBox) sobreBox.style.display = 'block';
+    });
+
+    document.getElementById('formacao-link').addEventListener('click', function(e) {
+        e.preventDefault();
+        esconderTudo();
+        if (formacaoBox) formacaoBox.style.display = 'block';
+    });
+
+    document.getElementById('contato-link').addEventListener('click', function(e) {
+        e.preventDefault();
+        esconderTudo();
+        if (contatoForm) contatoForm.style.display = 'block';
+    });
+
+    // Voltar à foto principal ao clicar duas vezes em qualquer box
+    document.querySelectorAll('.box').forEach(function(box) {
+        box.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+            mostrarFoto();
+        });
+    }); // <-- Adicione esta chave para fechar a função DOMContentLoaded
+});
